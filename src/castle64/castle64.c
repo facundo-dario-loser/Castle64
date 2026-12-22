@@ -18,4 +18,8 @@ void castle64_reset(castle64_t *castle64) {
         printf("\n[log]: pif rom executed successfully\n");
         vr4300_print_registers(&castle64->n64.vr4300);
     }
+
+    // todo: initialize vr4300 rdram with bus rdram
+    // todo: initialize the other components
+    // todo: fetch and decode 1 instruction
 }

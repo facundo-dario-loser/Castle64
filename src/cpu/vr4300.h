@@ -39,4 +39,6 @@ void vr4300_write64(vr4300_t *vr4300, uint32_t vaddr, uint64_t value);
 
 void vr4300_print_registers(vr4300_t *vr4300);
 
+void vr4300_fetch_decode_and_execute_instruction(vr4300_t *vr4300);
+
 #endif // VR4300_H

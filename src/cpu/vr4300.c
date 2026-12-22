@@ -1,5 +1,6 @@
 #include "vr4300.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 void vr4300_reset(vr4300_t *vr4300) {
     // todo
@@ -61,4 +62,31 @@ void vr4300_print_registers(vr4300_t *vr4300) {
     
     // todo: print cp0 & fpu
     //printf("\n");
+}
+
+void vr4300_print_binary_representation(uint32_t data) {
+    for (int i = 3; i >= 0; i--) {
+        for (int j = 7; j >= 0; j--) {
+            if ((data >> ((8*i)+j)) & 0x1) {
+                printf("1");
+            } else {
+                printf("0");
+            }
+        }
+        printf(" ");
+    }
+}
+
+void vr4300_fetch_decode_and_execute_instruction(vr4300_t *vr4300) {
+    uint32_t instruction = vr4300_read32(vr4300, vr4300->pc);
+    uint8_t opcode = (instruction >> 26) & 0x3F;
+
+    switch (opcode) {
+        default: {
+            printf("[error]: opcode not implemented yet \n");
+            vr4300_print_binary_representation(instruction);
+            printf("\n");
+            exit(EXIT_FAILURE);
+        }
+    }
 }
