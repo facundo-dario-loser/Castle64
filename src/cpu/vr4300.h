@@ -22,4 +22,6 @@ typedef struct vr4300_s {
     fpu_t    fpu;
 } vr4300_t;
 
+void vr4300_reset(vr4300_t *vr4300);
+
 #endif // VR4300_H

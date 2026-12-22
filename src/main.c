@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "game_pak/game_pak.h"
+#include "castle64/castle64.h"
 
 int main(int argc, char **argv) {
 
@@ -10,10 +10,12 @@ int main(int argc, char **argv) {
         exit(EXIT_FAILURE);
     }
 
-    game_pak_header_t h;
+    castle64_t castle64 = {
+        .debug_flag            = true,
+        .path_to_game_pak_file = argv[1],
+    };
 
-    game_pak_parse_header(argv[1], &h);
-    game_pak_print_header(&h);
+    castle64_reset(&castle64);
     
     return 0;
 }
