@@ -11,4 +11,6 @@ typedef struct fpu_s {
     uint32_t fcr31;
 } fpu_t;
 
+void fpu_reset(fpu_t *fpu);
+
 #endif // FPU_H

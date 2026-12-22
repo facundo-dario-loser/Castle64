@@ -4,10 +4,12 @@ C_PROGRAMS = main.c 				 	 \
 			 cpu/vr4300.c 				 \
 			 cpu/cp0.c 				 	 \
 			 cpu/fpu.c 					 \
-			 rdram/rdram.c 				 \
 			 n64/n64.c 					 \
 			 castle64/castle64.c 		 \
-			 pif_rom/pif_rom.h
-
+			 pif_rom/pif_rom.c			 \
+			 rcp/rcp.c 					 \
+			 rcp/rsp.c 					 \
+			 bus/bus.c
+			 
 all:
 	gcc $(C_PROGRAMS) -o castle64.out

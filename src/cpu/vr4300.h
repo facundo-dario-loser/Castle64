@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "cp0.h"
 #include "fpu.h"
+#include "../bus/bus.h"
 
 // notes:
 // r0 is hardwired to a value of zero.
@@ -20,8 +21,22 @@ typedef struct vr4300_s {
     uint8_t  llbit; // is just 1 bit
     cp0_t    cp0;
     fpu_t    fpu;
+
+    bus_t   *bus; // it has to point to n64 bus
 } vr4300_t;
 
 void vr4300_reset(vr4300_t *vr4300);
+
+uint8_t vr4300_read8(vr4300_t *vr4300, uint32_t vaddr);
+uint16_t vr4300_read16(vr4300_t *vr4300, uint32_t vaddr);
+uint32_t vr4300_read32(vr4300_t *vr4300, uint32_t vaddr);
+uint64_t vr4300_read64(vr4300_t *vr4300, uint32_t vaddr);
+
+void vr4300_write8(vr4300_t *vr4300, uint32_t vaddr, uint8_t value);
+void vr4300_write16(vr4300_t *vr4300, uint32_t vaddr, uint16_t value);
+void vr4300_write32(vr4300_t *vr4300, uint32_t vaddr, uint32_t value);
+void vr4300_write64(vr4300_t *vr4300, uint32_t vaddr, uint64_t value);
+
+void vr4300_print_registers(vr4300_t *vr4300);
 
 #endif // VR4300_H
