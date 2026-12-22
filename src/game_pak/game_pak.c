@@ -159,7 +159,7 @@ void game_pak_print_header(game_pak_header_t *h) {
     printf("(pgs: 0x%01X) ", h->pi_bsd_dom1_pgs);
     printf("(pwd: 0x%01X) ", h->pi_bsd_dom1_pwd);
     printf("(lat: 0x%01X)\n", h->pi_bsd_dom1_lat);
-    printf("clock rate: %u\n", h->clock_rate);
+    printf("clock rate: 0x%08X\n", h->clock_rate);
     printf("boot address: 0x%08X\n", h->boot_address);
     printf("libultra version: %u\n", h->libultra_version);
     printf("check code: 0x%lu\n", h->check_code);
@@ -191,6 +191,37 @@ void game_pak_print_header(game_pak_header_t *h) {
 
     for (size_t i = 0; i < 4; i++) {
         printf("%c", h->game_code[i]);
+    }
+
+    switch (h->game_code[0]) {
+        case 'N': printf(" (Game Pak)");                        break;
+        case 'D': printf(" (64DD Disk)");                       break;
+        case 'C': printf(" (Expandable Game: Game Pak Part)");  break;
+        case 'E': printf(" (Expandable Game: 64DD Disk Part)"); break;
+        case 'Z': printf(" (Aleck64 Game Pak)");                break;
+    }
+
+    switch(h->game_code[3]) {
+        case 'A': printf(" (All)"); break;
+        case 'B': printf(" (Brazil)"); break;
+        case 'C': printf(" (China)"); break;
+        case 'D': printf(" (Germany)"); break;
+        case 'E': printf(" (North America)"); break;
+        case 'F': printf(" (France)"); break;
+        case 'G': printf(" (Gateway 64 (NTSC))"); break;
+        case 'H': printf(" (Netherlands)"); break;
+        case 'I': printf(" (Italy)"); break;
+        case 'J': printf(" (Japan)"); break;
+        case 'K': printf(" (Korea)"); break;
+        case 'L': printf(" (Gateway 64 (PAL))"); break;
+        case 'N': printf(" (Canada)"); break;
+        case 'P': printf(" (Europe)"); break;
+        case 'S': printf(" (Spain)"); break;
+        case 'U': printf(" (Australia)"); break;
+        case 'W': printf(" (Scandinavia)"); break;
+        case 'X': printf(" (Europe)"); break;
+        case 'Y': printf(" (Europe)"); break;
+        case 'Z': printf(" (Europe)"); break; 
     }
 
     printf("\n");
