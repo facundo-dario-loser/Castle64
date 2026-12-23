@@ -1,6 +1,10 @@
 #include "vr4300.h"
+#include "vr4300_instructions.h"
 #include <stdio.h>
 #include <stdlib.h>
+
+#define TODO(msg)  { printf("[todo]: %s\n", msg); exit(EXIT_FAILURE); }
+#define ERROR(msg) { printf("[error]: %s\n", msg); exit(EXIT_FAILURE); }
 
 void vr4300_reset(vr4300_t *vr4300) {
     // todo
@@ -83,7 +87,18 @@ void vr4300_fetch_decode_and_execute_instruction(vr4300_t *vr4300) {
 
     switch (opcode) {
         
-        case 0b010000: 
+        case 0b010000: {
+            if ((instruction >> 25) & 0x1) TODO("COP0 instruction not implemented yet")
+            uint8_t copz_opcode = (instruction >> 21) & 0x1F;
+
+            switch (copz_opcode) {
+                case 0b00100: instruction_mtc0(vr4300, (instruction >> 16) & 0x1F, (instruction >> 11) & 0x1F); break;
+                default: TODO("copz rs instruction not implemented yet")
+            }
+        } break;
+
+        case 0b001111: instruction_lui(vr4300, (instruction >> 16) & 0x1F, instruction & 0xFFFF);
+                       break;
 
         default: {
             printf("[error]: opcode not implemented yet ");
