@@ -9,7 +9,8 @@ C_PROGRAMS = main.c 				 	 \
 			 pif_rom/pif_rom.c			 \
 			 rcp/rcp.c 					 \
 			 rcp/rsp.c 					 \
-			 bus/bus.c
+			 bus/bus.c					 \
+			 cpu/vr4300_instructions.c   
 			 
 all:
 	gcc $(C_PROGRAMS) -o castle64.out

@@ -82,11 +82,17 @@ void vr4300_fetch_decode_and_execute_instruction(vr4300_t *vr4300) {
     uint8_t opcode = (instruction >> 26) & 0x3F;
 
     switch (opcode) {
+        
+        case 0b010000: 
+
         default: {
-            printf("[error]: opcode not implemented yet \n");
+            printf("[error]: opcode not implemented yet ");
             vr4300_print_binary_representation(instruction);
             printf("\n");
             exit(EXIT_FAILURE);
         }
     }
+
+    vr4300->pc += 4;
+    vr4300->gpr[0] = 0; // just in case
 }

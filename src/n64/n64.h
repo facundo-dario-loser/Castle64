@@ -12,5 +12,6 @@ typedef struct n64_s {
 } n64_t;
 
 void n64_reset(n64_t *n64);
+void n64_run(n64_t *n64);
 
 #endif // N64_H

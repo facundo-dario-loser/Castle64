@@ -15,7 +15,7 @@ int main(int argc, char **argv) {
         .path_to_game_pak_file = argv[1],
     };
 
-    castle64_reset(&castle64);
+    castle64_run(&castle64);
     
     return 0;
 }

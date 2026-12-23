@@ -15,6 +15,6 @@ typedef struct castle64_config_s {
     const char *path_to_game_pak_file;
 } castle64_config_t;
 
-void castle64_reset(castle64_t *castle64);
+void castle64_run(castle64_t *castle64);
 
 #endif // CASTLE_64
